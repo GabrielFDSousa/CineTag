@@ -6,7 +6,6 @@ const { dimens, colors, fonts } = useConstants();
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "flex-start",
     gap: dimens.spaceSize,
   },
   header: {
@@ -24,10 +23,24 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.bold,
     fontSize: dimens.fontSizeTitle,
   },
+  contentScroll: {
+    gap: dimens.spaceSize,
+    paddingBottom: dimens.spaceLarge,
+  },
   label: {
     color: colors.textColor,
     fontFamily: fonts.bold,
     fontSize: dimens.fontSizeLabels,
     marginHorizontal: "5%",
+  },
+  viewLoadFilms: {
+    justifyContent: "center",
+    alignItems: "center",
+    width: "90%",
+    marginHorizontal: "auto",
+    backgroundColor: colors.transparentBackgroundColor,
+    borderRadius: dimens.borderRadios,
+    height: dimens.cardHorizontal,
+    marginBottom: dimens.fontSizeTitle,
   },
 });

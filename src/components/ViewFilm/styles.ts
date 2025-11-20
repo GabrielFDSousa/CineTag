@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   },
   banner: {
     width: "100%",
-    height: dimens.screenWidth * 0.3 * 1.5,
+    height: dimens.cardHorizontal,
     borderRadius: dimens.borderSmall,
   },
   title: {

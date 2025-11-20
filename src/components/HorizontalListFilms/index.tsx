@@ -1,8 +1,9 @@
+import { IFilm } from "@/services/api/films/typesResponseFilms";
 import React from "react";
 import { FlatList, FlatListProps } from "react-native";
 import { styles } from "./styles";
 
-export function StyledHorizontalFlatList(props: FlatListProps<any>) {
+export function HorizontalListFilms(props: FlatListProps<IFilm>) {
   return (
     <FlatList
       horizontal
