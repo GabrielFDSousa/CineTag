@@ -1,10 +1,10 @@
-import { api } from "../api";
+import { api } from "@/services/api/api";
+import { IPaginatedRoute } from "@/services/api/types";
 import { RoutesPathFilms } from "./RoutesPathFilms";
-import { IPaginatedRoute } from "./typesRequestFilms";
 import { IPageFilms } from "./typesResponseFilms";
 
 export default function useApiFilms() {
-  async function getPopular({ pageNumber }: IPaginatedRoute) {
+  async function getPopularFilms({ pageNumber }: IPaginatedRoute) {
     try {
       const { data } = await api.get<IPageFilms>(RoutesPathFilms.popular, {
         params: {
@@ -18,7 +18,7 @@ export default function useApiFilms() {
     }
   }
 
-  async function getRated({ pageNumber }: IPaginatedRoute) {
+  async function getRatedFilms({ pageNumber }: IPaginatedRoute) {
     try {
       const { data } = await api.get<IPageFilms>(RoutesPathFilms.topRated, {
         params: {
@@ -32,7 +32,7 @@ export default function useApiFilms() {
     }
   }
 
-  async function getNowPlaying({ pageNumber }: IPaginatedRoute) {
+  async function getNowPlayingFilms({ pageNumber }: IPaginatedRoute) {
     try {
       const { data } = await api.get<IPageFilms>(RoutesPathFilms.nowPlaying, {
         params: {
@@ -47,8 +47,8 @@ export default function useApiFilms() {
   }
 
   return {
-    getPopular,
-    getRated,
-    getNowPlaying,
+    getPopularFilms,
+    getRatedFilms,
+    getNowPlayingFilms,
   };
 }

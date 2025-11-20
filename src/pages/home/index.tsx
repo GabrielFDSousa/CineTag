@@ -79,7 +79,7 @@ export function Home() {
               />
             </View>
           )}
-          <Text style={styles.label}>Em cartaz</Text>
+          <Text style={styles.label}>Filmes em cartaz</Text>
           {nowPlayingFilms.length > 0 ? (
             <HorizontalListFilms
               data={nowPlayingFilms}

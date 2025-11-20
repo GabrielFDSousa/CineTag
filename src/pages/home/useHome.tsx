@@ -1,33 +1,56 @@
 import { IFilm, IPageFilms } from "@/services/api/films/typesResponseFilms";
 import useApiFilms from "@/services/api/films/useApiFilms";
+import { IPageSeries, ISerie } from "@/services/api/series/typesResponseSeries";
+import useApiSeries from "@/services/api/series/useApiSeries";
 import { useState } from "react";
 import { Alert } from "react-native";
 
 export default function useHome() {
-  const { getPopular, getRated, getNowPlaying } = useApiFilms();
+  const { getPopularFilms, getRatedFilms, getNowPlayingFilms } = useApiFilms();
   const [popularFilms, setPopularFilms] = useState<IFilm[]>([]);
   const [ratedFilms, setRatedFilms] = useState<IFilm[]>([]);
   const [nowPlayingFilms, setNowPlayingFilms] = useState<IFilm[]>([]);
-  const [popularPage, setPopularPage] = useState(1);
-  const [ratedPage, setRatedPage] = useState(1);
-  const [nowPlayingPage, setNowPlayingPage] = useState(1);
-  const [popularTotalPage, setPopularTotalPage] = useState(1);
-  const [ratedTotalPage, setRatedTotalPage] = useState(1);
-  const [nowPlayingTotalPage, setNowPlayingTotalPage] = useState(1);
+  const [popularFilmsPage, setPopularFilmsPage] = useState(1);
+  const [ratedFilmsPage, setRatedFilmsPage] = useState(1);
+  const [nowPlayingFilmsPage, setNowPlayingFilmsPage] = useState(1);
+  const [popularFilmsTotalPage, setPopularFilmsTotalPage] = useState(1);
+  const [ratedFilmsTotalPage, setRatedFilmsTotalPage] = useState(1);
+  const [nowPlayingFilmsTotalPage, setNowPlayingFilmsTotalPage] = useState(1);
+
+  const { getPopularSeries, getRatedSeries } = useApiSeries();
+  const [popularSeries, setPopularSeries] = useState<ISerie[]>([]);
+  const [ratedSeries, setRatedSeries] = useState<ISerie[]>([]);
+  const [popularSeriesPage, setPopularSeriesPage] = useState(1);
+  const [ratedSeriesPage, setRatedSeriesPage] = useState(1);
+  const [popularSeriesTotalPage, setPopularSeriesTotalPage] = useState(1);
+  const [ratedSeriesTotalPage, setRatedSeriesTotalPage] = useState(1);
+
   const [loading, setLoading] = useState(false);
 
   const handleGetData = async () => {
     setLoading(true);
     Promise.all([
-      getPopular({ pageNumber: 1 }),
-      getRated({ pageNumber: 1 }),
-      getNowPlaying({ pageNumber: 1 }),
+      getPopularFilms({ pageNumber: 1 }),
+      getRatedFilms({ pageNumber: 1 }),
+      getNowPlayingFilms({ pageNumber: 1 }),
+      getPopularSeries({ pageNumber: 1 }),
+      getRatedSeries({ pageNumber: 1 }),
     ])
-      .then(([popular, rated, nowPlaying]) => {
-        setPopularFilmsData(popular);
-        setRatedFilmsData(rated);
-        setNowPlayingFilmsData(nowPlaying);
-      })
+      .then(
+        ([
+          popularFilms,
+          ratedFilms,
+          nowPlayingFilms,
+          popularSeries,
+          ratedSeries,
+        ]) => {
+          setPopularFilmsData(popularFilms);
+          setRatedFilmsData(ratedFilms);
+          setNowPlayingFilmsData(nowPlayingFilms);
+          setPopularSeriesData(popularSeries);
+          setRatedSeriesData(ratedSeries);
+        }
+      )
       .catch((error) => {
         console.log(error);
         Alert.alert("Erro", "Falha ao buscar filmes");
@@ -39,29 +62,43 @@ export default function useHome() {
 
   const setPopularFilmsData = (film: IPageFilms) => {
     setPopularFilms(film.results);
-    setPopularPage(1);
-    setPopularTotalPage(film.total_pages);
+    setPopularFilmsPage(1);
+    setPopularFilmsTotalPage(film.total_pages);
   };
 
   const setRatedFilmsData = (film: IPageFilms) => {
     setRatedFilms(film.results);
-    setRatedPage(1);
-    setRatedTotalPage(film.total_pages);
+    setRatedFilmsPage(1);
+    setRatedFilmsTotalPage(film.total_pages);
   };
 
   const setNowPlayingFilmsData = (film: IPageFilms) => {
     setNowPlayingFilms(film.results);
-    setNowPlayingPage(1);
-    setNowPlayingTotalPage(film.total_pages);
+    setNowPlayingFilmsPage(1);
+    setNowPlayingFilmsTotalPage(film.total_pages);
+  };
+
+  const setPopularSeriesData = (serie: IPageSeries) => {
+    setPopularSeries(serie.results);
+    setPopularSeriesPage(1);
+    setPopularSeriesTotalPage(serie.total_pages);
+  };
+
+  const setRatedSeriesData = (serie: IPageSeries) => {
+    setRatedSeries(serie.results);
+    setRatedSeriesPage(1);
+    setRatedSeriesTotalPage(serie.total_pages);
   };
 
   const getMorePopularFilms = async () => {
-    if (loading || popularPage >= popularTotalPage) return;
+    if (loading || popularFilmsPage >= popularFilmsTotalPage) return;
     setLoading(true);
     try {
-      const popular = await getPopular({ pageNumber: popularPage + 1 });
+      const popular = await getPopularFilms({
+        pageNumber: popularFilmsPage + 1,
+      });
       setPopularFilms((prev) => [...prev, ...popular.results]);
-      setPopularPage((prev) => prev + 1);
+      setPopularFilmsPage((prev) => prev + 1);
     } catch (error) {
       console.log(error);
       Alert.alert("Erro", "Falha ao buscar filmes");
@@ -71,12 +108,12 @@ export default function useHome() {
   };
 
   const getMoreRatedFilms = async () => {
-    if (loading || ratedPage >= ratedTotalPage) return;
+    if (loading || ratedFilmsPage >= ratedFilmsTotalPage) return;
     setLoading(true);
     try {
-      const rated = await getRated({ pageNumber: ratedPage + 1 });
+      const rated = await getRatedFilms({ pageNumber: ratedFilmsPage + 1 });
       setRatedFilms((prev) => [...prev, ...rated.results]);
-      setRatedPage((prev) => prev + 1);
+      setRatedFilmsPage((prev) => prev + 1);
     } catch (error) {
       console.log(error);
       Alert.alert("Erro", "Falha ao buscar filmes");
@@ -86,17 +123,49 @@ export default function useHome() {
   };
 
   const getMoreNowPlayingFilms = async () => {
-    if (loading || nowPlayingPage >= nowPlayingTotalPage) return;
+    if (loading || nowPlayingFilmsPage >= nowPlayingFilmsTotalPage) return;
     setLoading(true);
     try {
-      const nowPlaying = await getNowPlaying({
-        pageNumber: nowPlayingPage + 1,
+      const nowPlaying = await getNowPlayingFilms({
+        pageNumber: nowPlayingFilmsPage + 1,
       });
       setNowPlayingFilms((prev) => [...prev, ...nowPlaying.results]);
-      setNowPlayingPage((prev) => prev + 1);
+      setNowPlayingFilmsPage((prev) => prev + 1);
     } catch (error) {
       console.log(error);
       Alert.alert("Erro", "Falha ao buscar filmes");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getMorePopularSeries = async () => {
+    if (loading || popularSeriesPage >= popularSeriesTotalPage) return;
+    setLoading(true);
+    try {
+      const popular = await getPopularSeries({
+        pageNumber: popularSeriesPage + 1,
+      });
+      setPopularSeries((prev) => [...prev, ...popular.results]);
+      setPopularSeriesPage((prev) => prev + 1);
+    } catch (error) {
+      console.log(error);
+      Alert.alert("Erro", "Falha ao buscar serie");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getMoreRatedSeries = async () => {
+    if (loading || ratedSeriesPage >= ratedSeriesTotalPage) return;
+    setLoading(true);
+    try {
+      const rated = await getRatedSeries({ pageNumber: ratedSeriesPage + 1 });
+      setRatedSeries((prev) => [...prev, ...rated.results]);
+      setRatedSeriesPage((prev) => prev + 1);
+    } catch (error) {
+      console.log(error);
+      Alert.alert("Erro", "Falha ao buscar serie");
     } finally {
       setLoading(false);
     }
@@ -110,5 +179,9 @@ export default function useHome() {
     getMoreRatedFilms,
     nowPlayingFilms,
     getMoreNowPlayingFilms,
+    popularSeries,
+    getMorePopularSeries,
+    ratedSeries,
+    getMoreRatedSeries,
   };
 }
