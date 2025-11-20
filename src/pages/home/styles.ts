@@ -24,4 +24,10 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.bold,
     fontSize: dimens.fontSizeTitle,
   },
+  label: {
+    color: colors.textColor,
+    fontFamily: fonts.bold,
+    fontSize: dimens.fontSizeLabels,
+    marginHorizontal: "5%",
+  },
 });

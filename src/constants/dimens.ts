@@ -1,3 +1,6 @@
+import { Dimensions } from "react-native";
+
+const { height, width } = Dimensions.get("window");
 const dimens = {
   //Fonts
   fontSmall: 11,
@@ -29,6 +32,9 @@ const dimens = {
   buttonSmall: 42,
   buttonHeight: 56,
   buttonMedium: 72,
+  //screen
+  screenWidth: width,
+  screenHeight: height,
 };
 
 export default dimens;
