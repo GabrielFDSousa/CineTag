@@ -1,4 +1,4 @@
-import { AuthProvider } from "@/context/Auth/authContext";
+import useConstants from "@/hooks/useConstants";
 import {
   Montserrat_300Light,
   Montserrat_400Regular,
@@ -6,13 +6,18 @@ import {
   Montserrat_700Bold,
   useFonts,
 } from "@expo-google-fonts/montserrat";
-import { Stack } from "expo-router";
+import { Octicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import { Platform } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  const { colors, dimens } = useConstants();
+  const { bottom } = useSafeAreaInsets();
   const [loaded] = useFonts({
     Montserrat_300Light,
     Montserrat_400Regular,
@@ -27,15 +32,28 @@ export default function RootLayout() {
   }, [loaded]);
 
   return (
-    <AuthProvider>
-      <Stack
-        screenOptions={{
-          headerShown: false,
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarStyle: {
+          backgroundColor: colors.backgroundSecundary,
+          borderTopWidth: 0,
+          height: Platform.OS === "android" ? 72 + bottom : 80,
+          paddingTop: dimens.spaceSmall,
+        },
+        tabBarInactiveTintColor: colors.inactiveTextColor,
+        tabBarActiveTintColor: colors.primaryColor,
+      }}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: "Início",
+          tabBarIcon: ({ size, color }) => (
+            <Octicons name="home-fill" size={size} color={color} />
+          ),
         }}
-      >
-        <Stack.Screen name="index" />
-        <Stack.Screen name="(protected)" />
-      </Stack>
-    </AuthProvider>
+      />
+    </Tabs>
   );
 }

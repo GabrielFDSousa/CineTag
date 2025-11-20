@@ -13,13 +13,8 @@ export const styles = StyleSheet.create({
     gap: dimens.spaceMin,
     width: "100%",
   },
-  title: {
-    color: colors.textColor,
-    fontFamily: fonts.medium,
-    fontSize: dimens.fontSize,
-  },
-  userName: {
-    color: colors.textColor,
+  appName: {
+    color: colors.primaryColor,
     fontFamily: fonts.bold,
     fontSize: dimens.fontSizeTitle,
   },
