@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
     fontSize: dimens.fontSizeLabels,
     marginHorizontal: "5%",
   },
-  viewLoadFilms: {
+  viewLoadPosters: {
     justifyContent: "center",
     alignItems: "center",
     width: "90%",

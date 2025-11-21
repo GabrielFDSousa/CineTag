@@ -1,20 +1,25 @@
 import useApiImage from "@/services/api/images/useApiImages";
 import { Image, Text, TouchableOpacity } from "react-native";
 import { styles } from "./styles";
-import { IViewFilmProps } from "./types";
+import { IPosterProps } from "./types";
 
-export default function ViewFilm({ film, type, ...rest }: IViewFilmProps) {
+export default function Poster({
+  title,
+  urlPoster,
+  type,
+  ...rest
+}: IPosterProps) {
   const { assembleUrlImageW200 } = useApiImage();
   return (
     <TouchableOpacity style={styles.container} {...rest}>
       <Image
         style={styles.banner}
         source={{
-          uri: assembleUrlImageW200(film.poster_path),
+          uri: assembleUrlImageW200(urlPoster),
         }}
       />
       <Text numberOfLines={2} ellipsizeMode="tail" style={styles.title}>
-        {film.title}
+        {title}
       </Text>
     </TouchableOpacity>
   );

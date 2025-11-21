@@ -1,8 +1,8 @@
-import { HorizontalListFilms } from "@/components/HorizontalListFilms";
+import { HorizontalListPosters } from "@/components/horizontalListPosters";
 import BackgroundGradient from "@/components/linearGradient";
+import Poster from "@/components/poster";
 import { ScrollHorizontal } from "@/components/scrollHorizontal";
 import StyledButton from "@/components/styledButton";
-import ViewFilm from "@/components/ViewFilm";
 import useConstants from "@/hooks/useConstants";
 import React, { useEffect } from "react";
 import { ActivityIndicator, ScrollView, Text, View } from "react-native";
@@ -21,6 +21,10 @@ export function Home() {
     getMoreRatedFilms,
     nowPlayingFilms,
     getMoreNowPlayingFilms,
+    popularSeries,
+    getMorePopularSeries,
+    ratedSeries,
+    getMoreRatedSeries,
   } = useHome();
 
   useEffect(() => {
@@ -41,19 +45,23 @@ export function Home() {
             <StyledButton type="horizontalCard" title="Assistir depois" />
             <StyledButton type="horizontalCard" title="Favoritos" />
           </ScrollHorizontal>
-          <Text style={styles.label}>filmes opulares</Text>
+          <Text style={styles.label}>filmes populares</Text>
           {popularFilms.length > 0 ? (
-            <HorizontalListFilms
+            <HorizontalListPosters
               data={popularFilms}
               onEndReached={getMorePopularFilms}
               onEndReachedThreshold={0.1}
               renderItem={({ item }) => (
-                <ViewFilm type="ListHorizontal" film={item} />
+                <Poster
+                  type="ListHorizontal"
+                  title={item.title}
+                  urlPoster={item.poster_path}
+                />
               )}
               keyExtractor={(_, index) => String(index)}
             />
           ) : (
-            <View style={styles.viewLoadFilms}>
+            <View style={styles.viewLoadPosters}>
               <ActivityIndicator
                 size={dimens.iconSizeLarge}
                 color={colors.textColor}
@@ -62,17 +70,21 @@ export function Home() {
           )}
           <Text style={styles.label}>Filmes com melhores avaliações</Text>
           {ratedFilms.length > 0 ? (
-            <HorizontalListFilms
+            <HorizontalListPosters
               data={ratedFilms}
               onEndReached={getMoreRatedFilms}
               onEndReachedThreshold={0.1}
               renderItem={({ item }) => (
-                <ViewFilm type="ListHorizontal" film={item} />
+                <Poster
+                  type="ListHorizontal"
+                  title={item.title}
+                  urlPoster={item.poster_path}
+                />
               )}
               keyExtractor={(_, index) => String(index)}
             />
           ) : (
-            <View style={styles.viewLoadFilms}>
+            <View style={styles.viewLoadPosters}>
               <ActivityIndicator
                 size={dimens.iconSizeLarge}
                 color={colors.textColor}
@@ -81,17 +93,69 @@ export function Home() {
           )}
           <Text style={styles.label}>Filmes em cartaz</Text>
           {nowPlayingFilms.length > 0 ? (
-            <HorizontalListFilms
+            <HorizontalListPosters
               data={nowPlayingFilms}
               onEndReached={getMoreNowPlayingFilms}
               onEndReachedThreshold={0.1}
               renderItem={({ item }) => (
-                <ViewFilm type="ListHorizontal" film={item} />
+                <Poster
+                  type="ListHorizontal"
+                  title={item.title}
+                  urlPoster={item.poster_path}
+                />
               )}
               keyExtractor={(_, index) => String(index)}
             />
           ) : (
-            <View style={styles.viewLoadFilms}>
+            <View style={styles.viewLoadPosters}>
+              <ActivityIndicator
+                size={dimens.iconSizeLarge}
+                color={colors.textColor}
+              />
+            </View>
+          )}
+
+          <Text style={styles.label}>Series populares</Text>
+          {popularSeries.length > 0 ? (
+            <HorizontalListPosters
+              data={popularSeries}
+              onEndReached={getMorePopularSeries}
+              onEndReachedThreshold={0.1}
+              renderItem={({ item }) => (
+                <Poster
+                  type="ListHorizontal"
+                  title={item.name}
+                  urlPoster={item.poster_path}
+                />
+              )}
+              keyExtractor={(_, index) => String(index)}
+            />
+          ) : (
+            <View style={styles.viewLoadPosters}>
+              <ActivityIndicator
+                size={dimens.iconSizeLarge}
+                color={colors.textColor}
+              />
+            </View>
+          )}
+
+          <Text style={styles.label}>Series com melhores avaliações</Text>
+          {ratedSeries.length > 0 ? (
+            <HorizontalListPosters
+              data={ratedSeries}
+              onEndReached={getMoreRatedSeries}
+              onEndReachedThreshold={0.1}
+              renderItem={({ item }) => (
+                <Poster
+                  type="ListHorizontal"
+                  title={item.name}
+                  urlPoster={item.poster_path}
+                />
+              )}
+              keyExtractor={(_, index) => String(index)}
+            />
+          ) : (
+            <View style={styles.viewLoadPosters}>
               <ActivityIndicator
                 size={dimens.iconSizeLarge}
                 color={colors.textColor}
