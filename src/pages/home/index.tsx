@@ -6,12 +6,10 @@ import StyledButton from "@/components/styledButton";
 import useConstants from "@/hooks/useConstants";
 import React, { useEffect } from "react";
 import { ActivityIndicator, ScrollView, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { styles } from "./styles";
 import useHome from "./useHome";
 
 export function Home() {
-  const { top } = useSafeAreaInsets();
   const { dimens, colors } = useConstants();
   const {
     handleGetData,
@@ -25,6 +23,8 @@ export function Home() {
     getMorePopularSeries,
     ratedSeries,
     getMoreRatedSeries,
+    navigateFilmDetails,
+    navigateSerieDetails,
   } = useHome();
 
   useEffect(() => {
@@ -32,10 +32,7 @@ export function Home() {
   }, []);
   return (
     <BackgroundGradient>
-      <View style={[styles.container, { paddingTop: top + dimens.spaceSize }]}>
-        <View style={styles.header}>
-          <Text style={styles.appName}>AVALIUR</Text>
-        </View>
+      <View style={styles.container}>
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.contentScroll}
@@ -56,6 +53,11 @@ export function Home() {
                   type="ListHorizontal"
                   title={item.title}
                   urlPoster={item.poster_path}
+                  onPress={() =>
+                    navigateFilmDetails({
+                      idFilm: String(item.id),
+                    })
+                  }
                 />
               )}
               keyExtractor={(_, index) => String(index)}
@@ -79,6 +81,11 @@ export function Home() {
                   type="ListHorizontal"
                   title={item.title}
                   urlPoster={item.poster_path}
+                  onPress={() =>
+                    navigateFilmDetails({
+                      idFilm: String(item.id),
+                    })
+                  }
                 />
               )}
               keyExtractor={(_, index) => String(index)}
@@ -102,6 +109,11 @@ export function Home() {
                   type="ListHorizontal"
                   title={item.title}
                   urlPoster={item.poster_path}
+                  onPress={() =>
+                    navigateFilmDetails({
+                      idFilm: String(item.id),
+                    })
+                  }
                 />
               )}
               keyExtractor={(_, index) => String(index)}
@@ -126,6 +138,11 @@ export function Home() {
                   type="ListHorizontal"
                   title={item.name}
                   urlPoster={item.poster_path}
+                  onPress={() =>
+                    navigateSerieDetails({
+                      idSerie: String(item.id),
+                    })
+                  }
                 />
               )}
               keyExtractor={(_, index) => String(index)}
@@ -150,6 +167,11 @@ export function Home() {
                   type="ListHorizontal"
                   title={item.name}
                   urlPoster={item.poster_path}
+                  onPress={() =>
+                    navigateSerieDetails({
+                      idSerie: String(item.id),
+                    })
+                  }
                 />
               )}
               keyExtractor={(_, index) => String(index)}

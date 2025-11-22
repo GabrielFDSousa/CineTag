@@ -7,16 +7,7 @@ export const styles = StyleSheet.create({
   container: {
     flex: 1,
     gap: dimens.spaceSize,
-  },
-  header: {
-    paddingHorizontal: "5%",
-    gap: dimens.spaceMin,
-    width: "100%",
-  },
-  appName: {
-    color: colors.primaryColor,
-    fontFamily: fonts.bold,
-    fontSize: dimens.fontSizeTitle,
+    paddingTop: dimens.spaceSmall,
   },
   contentScroll: {
     gap: dimens.spaceSize,

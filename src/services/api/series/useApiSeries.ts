@@ -1,7 +1,7 @@
 import { api } from "@/services/api/api";
 import { IPaginatedRoute } from "@/services/api/types";
 import { RoutesPathSeries } from "./RoutesPathSeries";
-import { IPageSeries } from "./typesResponseSeries";
+import { IPageSeries, ISerieDetails } from "./typesResponseSeries";
 
 export default function useApiSeries() {
   async function getPopularSeries({ pageNumber }: IPaginatedRoute) {
@@ -32,8 +32,21 @@ export default function useApiSeries() {
     }
   }
 
+  async function getSerieDetails(serieId: number) {
+    try {
+      const { data } = await api.get<ISerieDetails>(
+        `${RoutesPathSeries.serieDetails}/${serieId}`
+      );
+      return data;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
   return {
     getPopularSeries,
     getRatedSeries,
+    getSerieDetails,
   };
 }

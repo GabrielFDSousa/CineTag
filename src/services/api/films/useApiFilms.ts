@@ -1,7 +1,7 @@
 import { api } from "@/services/api/api";
 import { IPaginatedRoute } from "@/services/api/types";
 import { RoutesPathFilms } from "./RoutesPathFilms";
-import { IPageFilms } from "./typesResponseFilms";
+import { IFilmDetails, IPageFilms } from "./typesResponseFilms";
 
 export default function useApiFilms() {
   async function getPopularFilms({ pageNumber }: IPaginatedRoute) {
@@ -46,9 +46,22 @@ export default function useApiFilms() {
     }
   }
 
+  async function getFilmDetails(filmId: number) {
+    try {
+      const { data } = await api.get<IFilmDetails>(
+        `${RoutesPathFilms.filmDetails}/${filmId}`
+      );
+      return data;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
   return {
     getPopularFilms,
     getRatedFilms,
     getNowPlayingFilms,
+    getFilmDetails,
   };
 }

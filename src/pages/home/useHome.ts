@@ -2,8 +2,11 @@ import { IFilm, IPageFilms } from "@/services/api/films/typesResponseFilms";
 import useApiFilms from "@/services/api/films/useApiFilms";
 import { IPageSeries, ISerie } from "@/services/api/series/typesResponseSeries";
 import useApiSeries from "@/services/api/series/useApiSeries";
+import { router } from "expo-router";
 import { useState } from "react";
 import { Alert } from "react-native";
+import { FilmDetailsPageParams } from "../filmDetails/types";
+import { SerieDetailsPageParams } from "../serieDetails/types";
 
 export default function useHome() {
   const { getPopularFilms, getRatedFilms, getNowPlayingFilms } = useApiFilms();
@@ -171,6 +174,20 @@ export default function useHome() {
     }
   };
 
+  const navigateFilmDetails = (params: FilmDetailsPageParams) => {
+    router.push({
+      pathname: "/filmDetails",
+      params,
+    });
+  };
+
+  const navigateSerieDetails = (params: SerieDetailsPageParams) => {
+    router.push({
+      pathname: "/serieDetails",
+      params,
+    });
+  };
+
   return {
     handleGetData,
     popularFilms,
@@ -183,5 +200,7 @@ export default function useHome() {
     getMorePopularSeries,
     ratedSeries,
     getMoreRatedSeries,
+    navigateFilmDetails,
+    navigateSerieDetails,
   };
 }

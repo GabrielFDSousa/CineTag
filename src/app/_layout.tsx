@@ -6,18 +6,14 @@ import {
   Montserrat_700Bold,
   useFonts,
 } from "@expo-google-fonts/montserrat";
-import { Octicons } from "@expo/vector-icons";
-import { Tabs } from "expo-router";
+import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
-import { Platform } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const { colors, dimens } = useConstants();
-  const { bottom } = useSafeAreaInsets();
+  const { colors, dimens, fonts } = useConstants();
   const [loaded] = useFonts({
     Montserrat_300Light,
     Montserrat_400Regular,
@@ -32,28 +28,36 @@ export default function RootLayout() {
   }, [loaded]);
 
   return (
-    <Tabs
+    <Stack
       screenOptions={{
-        headerShown: false,
-        tabBarStyle: {
-          backgroundColor: colors.backgroundSecundary,
-          borderTopWidth: 0,
-          height: Platform.OS === "android" ? 72 + bottom : 80,
-          paddingTop: dimens.spaceSmall,
+        headerTintColor: colors.textColor,
+        headerTitleStyle: {
+          fontSize: dimens.fontSizeTitle,
+          fontFamily: fonts.bold,
         },
-        tabBarInactiveTintColor: colors.inactiveTextColor,
-        tabBarActiveTintColor: colors.primaryColor,
+        headerStyle: {
+          backgroundColor: colors.backgroundSecundary,
+        },
       }}
     >
-      <Tabs.Screen
-        name="index"
+      <Stack.Screen
+        name="(tabs)"
         options={{
-          title: "Início",
-          tabBarIcon: ({ size, color }) => (
-            <Octicons name="home-fill" size={size} color={color} />
-          ),
+          title: "AVALIUR",
         }}
       />
-    </Tabs>
+      <Stack.Screen
+        name="filmDetails"
+        options={{
+          title: "Detalhes",
+        }}
+      />
+      <Stack.Screen
+        name="serieDetails"
+        options={{
+          title: "Detalhes",
+        }}
+      />
+    </Stack>
   );
 }
