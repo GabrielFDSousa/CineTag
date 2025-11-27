@@ -23,7 +23,8 @@ export default function useSearchFilms() {
   const [visibleModalGenre, setVisibleModalGenre] = useState(false);
 
   const handleGetData = async (refresh: boolean = false) => {
-    if (loading || pageNumber >= pageTotalNumber) return;
+    if (loading) return;
+    if (!refresh && pageNumber >= pageTotalNumber) return;
     setLoading(true);
     if (refresh) setPageNumber(1);
 
