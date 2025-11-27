@@ -44,6 +44,19 @@ export default function RootLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="searchSeries"
+        options={{
+          title: "Series",
+          tabBarIcon: ({ size, color }) => (
+            <MaterialCommunityIcons
+              name="youtube-tv"
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
     </Tabs>
   );
 }

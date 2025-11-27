@@ -1,6 +1,7 @@
 import { api } from "@/services/api/api";
 import { IPaginatedRoute } from "@/services/api/types";
 import { RoutesPathSeries } from "./RoutesPathSeries";
+import { IGetSerieByNameParams } from "./typesRequestSeries";
 import { IPageSeries, ISerieDetails } from "./typesResponseSeries";
 
 export default function useApiSeries() {
@@ -44,9 +45,31 @@ export default function useApiSeries() {
     }
   }
 
+  async function getSeriesByName({
+    serieName,
+    pageNumber,
+  }: IGetSerieByNameParams) {
+    try {
+      const { data } = await api.get<IPageSeries>(
+        `${RoutesPathSeries.searchSeries}`,
+        {
+          params: {
+            page: pageNumber,
+            query: serieName,
+          },
+        }
+      );
+      return data;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
   return {
     getPopularSeries,
     getRatedSeries,
     getSerieDetails,
+    getSeriesByName,
   };
 }
