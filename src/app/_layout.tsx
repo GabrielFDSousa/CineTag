@@ -1,4 +1,5 @@
 import useConstants from "@/hooks/useConstants";
+import { initDatabase } from "@/services/dataBase/initDatabase";
 import {
   Montserrat_300Light,
   Montserrat_400Regular,
@@ -8,6 +9,7 @@ import {
 } from "@expo-google-fonts/montserrat";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
+import { SQLiteProvider } from "expo-sqlite";
 import { useEffect } from "react";
 
 SplashScreen.preventAutoHideAsync();
@@ -28,38 +30,40 @@ export default function RootLayout() {
   }, [loaded]);
 
   return (
-    <Stack
-      screenOptions={{
-        headerTintColor: colors.textColor,
-        headerTitleStyle: {
-          fontSize: dimens.fontSizeTitle,
-          fontFamily: fonts.bold,
-        },
-        headerStyle: {
-          backgroundColor: colors.backgroundSecundary,
-        },
-        headerTitleAlign: "center",
-        headerBackButtonDisplayMode: "minimal",
-      }}
-    >
-      <Stack.Screen
-        name="(tabs)"
-        options={{
-          title: "AVALIUR",
+    <SQLiteProvider databaseName="avaliurApp.db" onInit={initDatabase}>
+      <Stack
+        screenOptions={{
+          headerTintColor: colors.textColor,
+          headerTitleStyle: {
+            fontSize: dimens.fontSizeTitle,
+            fontFamily: fonts.bold,
+          },
+          headerStyle: {
+            backgroundColor: colors.backgroundSecundary,
+          },
+          headerTitleAlign: "center",
+          headerBackButtonDisplayMode: "minimal",
         }}
-      />
-      <Stack.Screen
-        name="filmDetails"
-        options={{
-          title: "Detalhes",
-        }}
-      />
-      <Stack.Screen
-        name="serieDetails"
-        options={{
-          title: "Detalhes",
-        }}
-      />
-    </Stack>
+      >
+        <Stack.Screen
+          name="(tabs)"
+          options={{
+            title: "AVALIUR",
+          }}
+        />
+        <Stack.Screen
+          name="filmDetails"
+          options={{
+            title: "Detalhes",
+          }}
+        />
+        <Stack.Screen
+          name="serieDetails"
+          options={{
+            title: "Detalhes",
+          }}
+        />
+      </Stack>
+    </SQLiteProvider>
   );
 }
