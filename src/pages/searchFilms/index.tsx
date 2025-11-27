@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { FlatList, View } from "react-native";
 
 import BackgroundGradient from "@/components/linearGradient";
+import ModalGenres from "@/components/modalGenres";
 import Poster from "@/components/poster";
 import StyledButtonIcon from "@/components/styledButtonIcon";
 import StyledInput from "@/components/StyledInput";
@@ -16,11 +17,24 @@ export function SearchFilms() {
     filmName,
     setFilmName,
     handleGetGenres,
+    genres,
+    genreSelected,
+    visibleModalGenre,
+    setVisibleModalGenre,
+    selectGenre,
+    filmsByGenre,
+    handleFilterFilmsByGenre,
   } = useSearchFilms();
+
   useEffect(() => {
     handleGetData(true);
     handleGetGenres();
   }, [filmName]);
+
+  useEffect(() => {
+    handleFilterFilmsByGenre();
+  }, [films, genreSelected]);
+
   return (
     <BackgroundGradient>
       <View style={styles.container}>
@@ -30,10 +44,13 @@ export function SearchFilms() {
             value={filmName}
             onChangeText={setFilmName}
           />
-          <StyledButtonIcon iconName="filter" />
+          <StyledButtonIcon
+            iconName="filter"
+            onPress={() => setVisibleModalGenre(true)}
+          />
         </View>
         <FlatList
-          data={films}
+          data={filmsByGenre.length > 0 ? filmsByGenre : films}
           contentContainerStyle={styles.contentContainerList}
           numColumns={2}
           columnWrapperStyle={styles.containerColumnList}
@@ -52,6 +69,14 @@ export function SearchFilms() {
             />
           )}
           keyExtractor={(_, index) => String(index)}
+        />
+        <ModalGenres
+          transparent
+          visible={visibleModalGenre}
+          onRequestClose={() => setVisibleModalGenre(false)}
+          genres={genres}
+          genreSelected={genreSelected}
+          setGenre={selectGenre}
         />
       </View>
     </BackgroundGradient>

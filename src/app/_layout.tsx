@@ -38,6 +38,8 @@ export default function RootLayout() {
         headerStyle: {
           backgroundColor: colors.backgroundSecundary,
         },
+        headerTitleAlign: "center",
+        headerBackButtonDisplayMode: "minimal",
       }}
     >
       <Stack.Screen

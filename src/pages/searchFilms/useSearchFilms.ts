@@ -11,13 +11,16 @@ export default function useSearchFilms() {
   const { getFilmsByName } = useApiFilms();
   const { getFilmsGenres } = useApiGenres();
   const [films, setFilms] = useState<IFilm[]>([]);
-
-  const [genres, setGenres] = useState<IGenre[]>([]);
-
-  const [loading, setLoading] = useState(false);
+  const [filmsByGenre, setFilmsByGenre] = useState<IFilm[]>([]);
   const [filmName, setFilmName] = useState("");
   const [pageNumber, setPageNumber] = useState(1);
   const [pageTotalNumber, setTotalPageNumber] = useState(2);
+
+  const [genres, setGenres] = useState<IGenre[]>([]);
+  const [genreSelected, setGenreSelected] = useState<IGenre | null>(null);
+
+  const [loading, setLoading] = useState(false);
+  const [visibleModalGenre, setVisibleModalGenre] = useState(false);
 
   const handleGetData = async (refresh: boolean = false) => {
     if (loading || pageNumber >= pageTotalNumber) return;
@@ -47,7 +50,6 @@ export default function useSearchFilms() {
     if (genres.length > 0) return;
     try {
       const { genres } = await getFilmsGenres();
-      console.log(genres);
       setGenres(genres);
     } catch (error) {
       console.log(error);
@@ -62,6 +64,30 @@ export default function useSearchFilms() {
     });
   };
 
+  const selectGenre = (genre: IGenre | null) => {
+    setGenreSelected(genre);
+    setVisibleModalGenre(false);
+  };
+
+  const handleFilterFilmsByGenre = () => {
+    if (!genreSelected) {
+      setFilmsByGenre([]);
+    } else {
+      setFilmsByGenre(filterFilmsByGenre());
+    }
+  };
+
+  const filterFilmsByGenre = () => {
+    try {
+      return films.filter((film) =>
+        film.genre_ids.some((genre) => genre === genreSelected?.id)
+      );
+    } catch {
+      Alert.alert("Erro", "Falha ao filtrar filmes");
+      return [];
+    }
+  };
+
   return {
     handleGetData,
     films,
@@ -71,5 +97,12 @@ export default function useSearchFilms() {
     setFilmName,
     handleGetGenres,
     genres,
+    genreSelected,
+    setGenreSelected,
+    visibleModalGenre,
+    setVisibleModalGenre,
+    selectGenre,
+    handleFilterFilmsByGenre,
+    filmsByGenre,
   };
 }
