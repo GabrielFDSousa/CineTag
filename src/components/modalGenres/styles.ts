@@ -16,6 +16,7 @@ export const styles = StyleSheet.create({
     width: "90%",
     maxHeight: "80%",
     borderRadius: dimens.borderRadios,
+    alignItems: "center",
   },
   headerModal: {
     flexDirection: "row",

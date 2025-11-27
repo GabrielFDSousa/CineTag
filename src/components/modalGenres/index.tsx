@@ -1,6 +1,7 @@
 import StyledButtonIcon from "@/components/styledButtonIcon";
 import React from "react";
 import { FlatList, Modal, Text, TouchableOpacity, View } from "react-native";
+import StyledButton from "../styledButton";
 import { styles } from "./styles";
 import { IModalGenresProps } from "./types";
 
@@ -23,9 +24,7 @@ export default function ModalGenres({
             data={genres}
             renderItem={({ item }) => (
               <TouchableOpacity
-                onPress={() => {
-                  setGenre(item);
-                }}
+                onPress={() => setGenre(item)}
                 style={
                   genreSelected?.id === item.id
                     ? styles.buttonGenreSelected
@@ -36,6 +35,7 @@ export default function ModalGenres({
               </TouchableOpacity>
             )}
           />
+          <StyledButton title="Limpar filtros" onPress={() => setGenre(null)} />
         </View>
       </View>
     </Modal>

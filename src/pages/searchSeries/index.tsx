@@ -1,11 +1,12 @@
 import React, { useEffect } from "react";
-import { FlatList, View } from "react-native";
+import { ActivityIndicator, FlatList, View } from "react-native";
 
 import BackgroundGradient from "@/components/linearGradient";
 import ModalGenres from "@/components/modalGenres";
 import Poster from "@/components/poster";
 import StyledButtonIcon from "@/components/styledButtonIcon";
 import StyledInput from "@/components/StyledInput";
+import useConstants from "@/hooks/useConstants";
 import { styles } from "./styles";
 import useSearchFilms from "./useSearchFilms";
 
@@ -24,7 +25,9 @@ export function SearchSeries() {
     selectGenre,
     seriesByGenre,
     handleFilterSeriesByGenre,
+    loading,
   } = useSearchFilms();
+  const { colors, dimens } = useConstants();
 
   useEffect(() => {
     handleGetData(true);
@@ -69,6 +72,14 @@ export function SearchSeries() {
             />
           )}
           keyExtractor={(_, index) => String(index)}
+          ListFooterComponent={
+            loading ? (
+              <ActivityIndicator
+                size={dimens.iconSizeLarge}
+                color={colors.textColor}
+              />
+            ) : null
+          }
         />
         <ModalGenres
           transparent
