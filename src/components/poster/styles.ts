@@ -3,13 +3,13 @@ import { StyleSheet } from "react-native";
 
 const { dimens, fonts, colors } = useConstants();
 export const styles = StyleSheet.create({
-  container: {
+  containerHorizontal: {
     gap: dimens.spaceSmall,
-    width: dimens.screenWidth * 0.3,
+    width: dimens.cardHorizontalWidth,
   },
-  banner: {
-    width: "100%",
-    height: dimens.cardHorizontal,
+  posterHorizontal: {
+    width: dimens.cardHorizontalWidth,
+    height: dimens.cardHorizontalHeight,
     borderRadius: dimens.borderSmall,
   },
   title: {
@@ -17,5 +17,14 @@ export const styles = StyleSheet.create({
     color: colors.textColor,
     fontSize: dimens.fontSize,
     fontFamily: fonts.bold,
+  },
+  containerVertical: {
+    gap: dimens.spaceSmall,
+    width: dimens.cardVertitalWidth,
+  },
+  posterVertical: {
+    width: dimens.cardVertitalWidth,
+    height: dimens.cardVertitalHeight,
+    borderRadius: dimens.borderSmall,
   },
 });

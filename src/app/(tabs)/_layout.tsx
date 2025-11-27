@@ -31,6 +31,15 @@ export default function RootLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="searchFilms"
+        options={{
+          title: "Buscar",
+          tabBarIcon: ({ size, color }) => (
+            <Octicons name="search" size={size} color={color} />
+          ),
+        }}
+      />
     </Tabs>
   );
 }

@@ -5,8 +5,8 @@ const { colors, dimens, fonts } = useConstants();
 
 export const styles = StyleSheet.create({
   input: {
-    height: dimens.buttonHeight,
-    width: "90%",
+    flex: 1,
+    minHeight: dimens.buttonHeight,
     backgroundColor: colors.onBackground,
     borderRadius: dimens.borderRadios,
     paddingHorizontal: dimens.spaceSize,

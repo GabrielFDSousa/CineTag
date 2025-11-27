@@ -36,7 +36,10 @@ const dimens = {
   screenWidth: width,
   screenHeight: height,
   //cards
-  cardHorizontal: width * 0.3 * 1.5,
+  cardHorizontalWidth: width * 0.3,
+  cardHorizontalHeight: width * 0.3 * 1.5,
+  cardVertitalWidth: width * 0.4,
+  cardVertitalHeight: width * 0.4 * 1.5,
   bannerWidth: width,
   bannerHeight: width * (9 / 16),
 };

@@ -10,10 +10,20 @@ export default function Poster({
   ...rest
 }: IPosterProps) {
   const { assembleUrlImageW200 } = useApiImage();
+
+  const handleSelectStyleContainer = (type: IPosterProps["type"]) => {
+    if (type === "columnVertical") return styles.containerVertical;
+    return styles.containerHorizontal;
+  };
+
+  const handleSelectStylePoster = (type: IPosterProps["type"]) => {
+    if (type === "columnVertical") return styles.posterVertical;
+    return styles.posterHorizontal;
+  };
   return (
-    <TouchableOpacity style={styles.container} {...rest}>
+    <TouchableOpacity style={handleSelectStyleContainer(type)} {...rest}>
       <Image
-        style={styles.banner}
+        style={handleSelectStylePoster(type)}
         source={{
           uri: assembleUrlImageW200(urlPoster),
         }}
