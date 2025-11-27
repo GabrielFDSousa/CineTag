@@ -1,5 +1,5 @@
 import useConstants from "@/hooks/useConstants";
-import { Octicons } from "@expo/vector-icons";
+import { MaterialCommunityIcons, Octicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -34,9 +34,13 @@ export default function RootLayout() {
       <Tabs.Screen
         name="searchFilms"
         options={{
-          title: "Buscar",
+          title: "Filmes",
           tabBarIcon: ({ size, color }) => (
-            <Octicons name="search" size={size} color={color} />
+            <MaterialCommunityIcons
+              name="movie-search"
+              size={size}
+              color={color}
+            />
           ),
         }}
       />
