@@ -1,5 +1,5 @@
 import useConstants from "@/hooks/useConstants";
-import { MaterialCommunityIcons, Octicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons, Octicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -54,6 +54,15 @@ export default function RootLayout() {
               size={size}
               color={color}
             />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="lists"
+        options={{
+          title: "Listas",
+          tabBarIcon: ({ size, color }) => (
+            <Ionicons name="library" size={size} color={color} />
           ),
         }}
       />

@@ -63,6 +63,12 @@ export default function RootLayout() {
             title: "Detalhes",
           }}
         />
+        <Stack.Screen
+          name="listDetails"
+          options={{
+            title: "Lista",
+          }}
+        />
       </Stack>
     </SQLiteProvider>
   );

@@ -1,0 +1,81 @@
+import { useSQLiteContext } from "expo-sqlite";
+import {
+  AddTitleParams,
+  IGetTitlesByListAndTypeParams,
+  ITitleDatabase,
+} from "./types";
+
+export default function useTitles() {
+  const database = useSQLiteContext();
+
+  async function addTitle(title: AddTitleParams) {
+    const statement = await database.prepareAsync(
+      `INSERT INTO LISTS(
+          id,
+          nmTitle,
+          poster_path,
+          type,
+          cdList
+        )
+        VALUES(
+          $id,
+          $nmTitle,
+          $poster_path,
+          $type,
+          $cdList
+        );`
+    );
+    try {
+      await database.withTransactionAsync(async () => {
+        await statement.executeAsync({
+          $id: title.id,
+          $nmTitle: title.nmTitle,
+          $poster_path: title.poster_path,
+          $type: title.type,
+          $cdList: title.cdList,
+        });
+      });
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
+  async function deleteTitle(cdTitle: number) {
+    try {
+      await database.execAsync(`
+        DELETE 
+        FROM TITLES
+        WHERE cdTitle = ${cdTitle};
+      `);
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
+  async function getTitlesByListAndType({
+    cdList,
+    type,
+  }: IGetTitlesByListAndTypeParams) {
+    try {
+      const titles = await database.getAllAsync<ITitleDatabase>(`
+        SELECT *
+        FROM TITLES
+        WHERE cdList = ${cdList} AND
+        (${type} IS NULL OR type = ${type})
+      `);
+
+      return titles;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
+  return {
+    addTitle,
+    deleteTitle,
+    getTitlesByListAndType,
+  };
+}

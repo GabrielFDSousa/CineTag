@@ -3,3 +3,9 @@ export interface IListDatabase {
   name: string;
   description: string;
 }
+
+//Parametros
+export interface ICreateListParams {
+  name: string;
+  description: string | null;
+}
