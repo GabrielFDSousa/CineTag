@@ -6,10 +6,15 @@ const { dimens, colors, fonts } = useConstants();
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingBottom: dimens.spaceExtraLarge,
+    alignItems: "center",
   },
   banner: {
     width: dimens.bannerWidth,
     height: dimens.bannerHeight,
+  },
+  containerInfos: {
+    width: "100%",
   },
   contentContainerInfos: {
     paddingHorizontal: "5%",

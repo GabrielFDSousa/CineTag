@@ -1,8 +1,8 @@
-import { HorizontalListPosters } from "@/components/horizontalListPosters";
 import BackgroundGradient from "@/components/linearGradient";
 import Poster from "@/components/poster";
 import { ScrollHorizontal } from "@/components/scrollHorizontal";
 import StyledButton from "@/components/styledButton";
+import { StyledFlatList } from "@/components/StyledFlatList";
 import useConstants from "@/hooks/useConstants";
 import React, { useEffect } from "react";
 import { ActivityIndicator, ScrollView, Text, View } from "react-native";
@@ -44,7 +44,8 @@ export function Home() {
           </ScrollHorizontal>
           <Text style={styles.label}>filmes populares</Text>
           {popularFilms.length > 0 ? (
-            <HorizontalListPosters
+            <StyledFlatList
+              type="listHorizontal"
               data={popularFilms}
               onEndReached={getMorePopularFilms}
               onEndReachedThreshold={0.1}
@@ -72,7 +73,8 @@ export function Home() {
           )}
           <Text style={styles.label}>Filmes com melhores avaliações</Text>
           {ratedFilms.length > 0 ? (
-            <HorizontalListPosters
+            <StyledFlatList
+              type="listHorizontal"
               data={ratedFilms}
               onEndReached={getMoreRatedFilms}
               onEndReachedThreshold={0.1}
@@ -100,7 +102,8 @@ export function Home() {
           )}
           <Text style={styles.label}>Filmes em cartaz</Text>
           {nowPlayingFilms.length > 0 ? (
-            <HorizontalListPosters
+            <StyledFlatList
+              type="listHorizontal"
               data={nowPlayingFilms}
               onEndReached={getMoreNowPlayingFilms}
               onEndReachedThreshold={0.1}
@@ -129,7 +132,8 @@ export function Home() {
 
           <Text style={styles.label}>Series populares</Text>
           {popularSeries.length > 0 ? (
-            <HorizontalListPosters
+            <StyledFlatList
+              type="listHorizontal"
               data={popularSeries}
               onEndReached={getMorePopularSeries}
               onEndReachedThreshold={0.1}
@@ -158,7 +162,8 @@ export function Home() {
 
           <Text style={styles.label}>Series com melhores avaliações</Text>
           {ratedSeries.length > 0 ? (
-            <HorizontalListPosters
+            <StyledFlatList
+              type="listHorizontal"
               data={ratedSeries}
               onEndReached={getMoreRatedSeries}
               onEndReachedThreshold={0.1}

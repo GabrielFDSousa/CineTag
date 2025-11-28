@@ -1,10 +1,11 @@
 import React, { useEffect } from "react";
-import { ActivityIndicator, FlatList, View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 
 import BackgroundGradient from "@/components/linearGradient";
 import ModalGenres from "@/components/modalGenres";
 import Poster from "@/components/poster";
 import StyledButtonIcon from "@/components/styledButtonIcon";
+import { StyledFlatList } from "@/components/StyledFlatList";
 import StyledInput from "@/components/StyledInput";
 import useConstants from "@/hooks/useConstants";
 import { styles } from "./styles";
@@ -43,6 +44,7 @@ export function SearchSeries() {
       <View style={styles.container}>
         <View style={styles.searchContainer}>
           <StyledInput
+            type="flex"
             placeholder="Nome da serie"
             value={serieName}
             onChangeText={setSerieName}
@@ -52,11 +54,9 @@ export function SearchSeries() {
             onPress={() => setVisibleModalGenre(true)}
           />
         </View>
-        <FlatList
+        <StyledFlatList
+          type="twoColumnsVertical"
           data={seriesByGenre.length > 0 ? seriesByGenre : series}
-          contentContainerStyle={styles.contentContainerList}
-          numColumns={2}
-          columnWrapperStyle={styles.containerColumnList}
           onEndReached={() => handleGetData(false)}
           onEndReachedThreshold={0.05}
           renderItem={({ item }) => (

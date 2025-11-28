@@ -9,11 +9,17 @@ export default function StyledButton({
 }: IStyledButtonProps) {
   const handleSelectStyleButton = (type: IStyledButtonProps["type"]) => {
     if (type === "horizontalCard") return styles.horizontalCard;
+    if (type === "card") return styles.card;
     return styles.button;
+  };
+
+  const handleSelectStyleTitle = (type: IStyledButtonProps["type"]) => {
+    if (type === "card") return styles.titleBold;
+    return styles.title;
   };
   return (
     <TouchableOpacity {...rest} style={handleSelectStyleButton(type)}>
-      <Text style={styles.title}>{title}</Text>
+      <Text style={handleSelectStyleTitle(type)}>{title}</Text>
     </TouchableOpacity>
   );
 }

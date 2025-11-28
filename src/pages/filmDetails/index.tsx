@@ -1,4 +1,5 @@
 import BackgroundGradient from "@/components/linearGradient";
+import StyledButton from "@/components/styledButton";
 import { formatDate, formatRuntime } from "@/helpers/format";
 import useConstants from "@/hooks/useConstants";
 import useApiImage from "@/services/api/images/useApiImages";
@@ -29,7 +30,10 @@ export function FilmDetails() {
           }}
         />
 
-        <ScrollView contentContainerStyle={styles.contentContainerInfos}>
+        <ScrollView
+          style={styles.containerInfos}
+          contentContainerStyle={styles.contentContainerInfos}
+        >
           <Text style={styles.title}>{filmDetails?.title}</Text>
           {filmDetails?.tagline && (
             <Text style={styles.subTitle}>{filmDetails?.tagline}</Text>
@@ -65,6 +69,7 @@ export function FilmDetails() {
             <Text style={styles.subTitle}>{filmDetails?.vote_average}</Text>
           </View>
         </ScrollView>
+        <StyledButton title="Salvar" />
       </View>
     </BackgroundGradient>
   );

@@ -13,10 +13,18 @@ export const styles = StyleSheet.create({
     borderRadius: dimens.borderRadios,
     paddingHorizontal: dimens.spaceSize,
   },
+  card: {
+    justifyContent: "center",
+    alignItems: "center",
+    width: dimens.screenWidth * 0.4,
+    height: dimens.screenWidth * 0.5,
+    backgroundColor: colors.onBackground,
+    borderRadius: dimens.borderRadios,
+    paddingHorizontal: dimens.spaceLarge,
+  },
   horizontalCard: {
     justifyContent: "center",
     alignItems: "center",
-    flexGrow: 0,
     height: dimens.buttonMedium,
     backgroundColor: colors.onBackground,
     borderRadius: dimens.borderRadios,
@@ -26,5 +34,11 @@ export const styles = StyleSheet.create({
     fontSize: dimens.fontSizeLabels,
     color: colors.textColor,
     fontFamily: fonts.medium,
+  },
+  titleBold: {
+    fontSize: dimens.fontSizeLabels,
+    color: colors.textColor,
+    fontFamily: fonts.bold,
+    textAlign: "center",
   },
 });

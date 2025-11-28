@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: "auto",
     backgroundColor: colors.transparentBackgroundColor,
     borderRadius: dimens.borderRadios,
-    height: dimens.cardHorizontal,
+    height: dimens.cardHorizontalHeight,
     marginBottom: dimens.fontSizeTitle,
   },
 });
