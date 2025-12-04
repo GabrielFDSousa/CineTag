@@ -6,6 +6,8 @@ const { dimens, colors, fonts } = useConstants();
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
+    alignItems: "center",
+    paddingBottom: dimens.spaceExtraLarge,
   },
   banner: {
     width: dimens.bannerWidth,

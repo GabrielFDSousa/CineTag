@@ -5,12 +5,12 @@ import {
   ITitleDatabase,
 } from "./types";
 
-export default function useTitles() {
+export default function useTitlesDatabase() {
   const database = useSQLiteContext();
 
   async function addTitle(title: AddTitleParams) {
     const statement = await database.prepareAsync(
-      `INSERT INTO LISTS(
+      `INSERT INTO TITLES(
           id,
           nmTitle,
           poster_path,

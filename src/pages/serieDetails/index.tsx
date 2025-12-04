@@ -1,4 +1,6 @@
 import BackgroundGradient from "@/components/linearGradient";
+import { ModalLists } from "@/components/ModalLists";
+import StyledButton from "@/components/styledButton";
 import { formatAmount, formatDate } from "@/helpers/format";
 import useConstants from "@/hooks/useConstants";
 import useApiImage from "@/services/api/images/useApiImages";
@@ -14,7 +16,15 @@ export function SerieDetails() {
   const { colors, dimens } = useConstants();
   const { assembleUrlImageW500 } = useApiImage();
   const pageParams = useLocalSearchParams<SerieDetailsPageParams>();
-  const { handleGetData, serieDetails } = useFilmDetails();
+  const {
+    handleGetData,
+    serieDetails,
+    cdListSelected,
+    setCdListSelected,
+    setVisibleModalLists,
+    visibleModalLists,
+    handleSaveSerie,
+  } = useFilmDetails();
   useEffect(() => {
     handleGetData(pageParams);
   }, []);
@@ -61,6 +71,22 @@ export function SerieDetails() {
             <Text style={styles.subTitle}>Temporadas</Text>
           </View>
         </ScrollView>
+        <StyledButton
+          title="Salvar"
+          onPress={() => {
+            setVisibleModalLists(true);
+          }}
+        />
+        <ModalLists
+          transparent
+          visible={visibleModalLists}
+          onRequestClose={() => {
+            setVisibleModalLists(false);
+          }}
+          cdListSelected={cdListSelected}
+          setCdList={setCdListSelected}
+          handleSaveTitle={handleSaveSerie}
+        />
       </View>
     </BackgroundGradient>
   );

@@ -1,4 +1,5 @@
 import BackgroundGradient from "@/components/linearGradient";
+import { ModalLists } from "@/components/ModalLists";
 import StyledButton from "@/components/styledButton";
 import { formatDate, formatRuntime } from "@/helpers/format";
 import useConstants from "@/hooks/useConstants";
@@ -15,7 +16,15 @@ export function FilmDetails() {
   const { colors, dimens } = useConstants();
   const { assembleUrlImageW500 } = useApiImage();
   const pageParams = useLocalSearchParams<FilmDetailsPageParams>();
-  const { handleGetData, filmDetails } = useFilmDetails();
+  const {
+    handleGetData,
+    filmDetails,
+    setVisibleModalLists,
+    visibleModalLists,
+    cdListSelected,
+    setCdListSelected,
+    handleSaveFilm,
+  } = useFilmDetails();
   useEffect(() => {
     handleGetData(pageParams);
   }, []);
@@ -69,7 +78,23 @@ export function FilmDetails() {
             <Text style={styles.subTitle}>{filmDetails?.vote_average}</Text>
           </View>
         </ScrollView>
-        <StyledButton title="Salvar" />
+        <StyledButton
+          title="Salvar"
+          onPress={() => {
+            setVisibleModalLists(true);
+          }}
+        />
+
+        <ModalLists
+          transparent
+          visible={visibleModalLists}
+          onRequestClose={() => {
+            setVisibleModalLists(false);
+          }}
+          cdListSelected={cdListSelected}
+          setCdList={setCdListSelected}
+          handleSaveTitle={handleSaveFilm}
+        />
       </View>
     </BackgroundGradient>
   );
