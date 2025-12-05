@@ -1,7 +1,5 @@
 import BackgroundGradient from "@/components/linearGradient";
 import Poster from "@/components/poster";
-import { ScrollHorizontal } from "@/components/scrollHorizontal";
-import StyledButton from "@/components/styledButton";
 import { StyledFlatList } from "@/components/StyledFlatList";
 import useConstants from "@/hooks/useConstants";
 import React, { useEffect } from "react";
@@ -37,11 +35,6 @@ export function Home() {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.contentScroll}
         >
-          <ScrollHorizontal>
-            <StyledButton type="horizontalCard" title="Buscar filmes" />
-            <StyledButton type="horizontalCard" title="Assistir depois" />
-            <StyledButton type="horizontalCard" title="Favoritos" />
-          </ScrollHorizontal>
           <Text style={styles.label}>filmes populares</Text>
           {popularFilms.length > 0 ? (
             <StyledFlatList
