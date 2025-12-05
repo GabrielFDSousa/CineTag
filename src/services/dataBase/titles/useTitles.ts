@@ -1,6 +1,7 @@
 import { useSQLiteContext } from "expo-sqlite";
 import {
   AddTitleParams,
+  IExistsTitleInListParams,
   IGetTitlesByListAndTypeParams,
   ITitleDatabase,
 } from "./types";
@@ -73,9 +74,32 @@ export default function useTitlesDatabase() {
     }
   }
 
+  async function existsTitleInList({
+    id,
+    cdList,
+    type,
+  }: IExistsTitleInListParams) {
+    try {
+      const title = await database.getFirstAsync<ITitleDatabase>(
+        `SELECT *
+        FROM TITLES
+        WHERE id = ?
+        AND cdList = ?
+        AND type = ?`,
+        [id, cdList, type]
+      );
+
+      return title ? true : false;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
   return {
     addTitle,
     deleteTitle,
     getTitlesByListAndType,
+    existsTitleInList,
   };
 }

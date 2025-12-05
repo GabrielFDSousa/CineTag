@@ -9,7 +9,7 @@ import { SerieDetailsPageParams } from "./types";
 
 export default function useFilmDetails() {
   const { getSerieDetails } = useApiSeries();
-  const { addTitle } = useTitlesDatabase();
+  const { addTitle, existsTitleInList } = useTitlesDatabase();
   const [serieDetails, setSerieDetails] = useState<ISerieDetails | null>(null);
   const [visibleModalLists, setVisibleModalLists] = useState<boolean>(false);
   const [cdListSelected, setCdListSelected] = useState<number>(0);
@@ -33,10 +33,20 @@ export default function useFilmDetails() {
   };
 
   const handleSaveSerie = async () => {
-    if (!serieDetails) return Alert.alert("Alerta", "Titulo não encontrado");
+    if (!serieDetails)
+      return Alert.alert("Alerta", "Informação do titulo não encontradas");
     if (cdListSelected === 0)
       return Alert.alert("Alerta", "Selecione uma lista");
+
     try {
+      const alreadyExists = await existsTitleInList({
+        id: serieDetails.id,
+        cdList: cdListSelected,
+        type: TypeTitle.serie,
+      });
+      if (alreadyExists)
+        return Alert.alert("Alerta", "Titulo existente na lista");
+
       await addTitle({
         cdList: cdListSelected,
         id: serieDetails.id,
@@ -44,7 +54,7 @@ export default function useFilmDetails() {
         poster_path: serieDetails.poster_path,
         type: TypeTitle.serie,
       });
-      Alert.alert("Sucesso", "Salvo");
+      Alert.alert("Sucesso", "Salvo na lista");
       setVisibleModalLists(false);
     } catch (error) {
       console.log(error);

@@ -16,3 +16,9 @@ export interface IGetTitlesByListAndTypeParams {
   cdList: number;
   type: TypeTitle | null;
 }
+
+export interface IExistsTitleInListParams {
+  cdList: number;
+  id: number;
+  type: TypeTitle;
+}
