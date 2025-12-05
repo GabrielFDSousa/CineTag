@@ -8,6 +8,7 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import { useLocalSearchParams } from "expo-router";
 import React, { useEffect } from "react";
 import { Image, ScrollView, Text, View } from "react-native";
+import YoutubePlayer from "react-native-youtube-iframe";
 import { styles } from "./styles";
 import { FilmDetailsPageParams } from "./types";
 import useFilmDetails from "./useFilmDetails";
@@ -24,6 +25,7 @@ export function FilmDetails() {
     cdListSelected,
     setCdListSelected,
     handleSaveFilm,
+    trailers,
   } = useFilmDetails();
   useEffect(() => {
     handleGetData(pageParams);
@@ -32,51 +34,58 @@ export function FilmDetails() {
   return (
     <BackgroundGradient>
       <View style={styles.container}>
-        <Image
-          style={styles.banner}
-          source={{
-            uri: assembleUrlImageW500(filmDetails?.backdrop_path || ""),
-          }}
-        />
-
         <ScrollView
-          style={styles.containerInfos}
-          contentContainerStyle={styles.contentContainerInfos}
+          contentContainerStyle={styles.contentContainerScroll}
+          showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.title}>{filmDetails?.title}</Text>
-          {filmDetails?.tagline && (
-            <Text style={styles.subTitle}>{filmDetails?.tagline}</Text>
+          <Image
+            style={styles.banner}
+            source={{
+              uri: assembleUrlImageW500(filmDetails?.backdrop_path || ""),
+            }}
+          />
+          <View style={styles.containerInfos}>
+            <Text style={styles.title}>{filmDetails?.title}</Text>
+            {filmDetails?.tagline && (
+              <Text style={styles.subTitle}>{filmDetails?.tagline}</Text>
+            )}
+            <Text style={styles.label}>Resumo</Text>
+            <Text style={styles.description}>{filmDetails?.overview}</Text>
+            <View style={styles.containerRow}>
+              <FontAwesome5
+                name="calendar-alt"
+                color={colors.inactiveTextColor}
+                size={dimens.iconSize}
+              />
+              <Text style={styles.subTitle}>
+                {formatDate(filmDetails?.release_date || "")}
+              </Text>
+            </View>
+            <View style={styles.containerRow}>
+              <FontAwesome5
+                name="clock"
+                color={colors.inactiveTextColor}
+                size={dimens.iconSize}
+              />
+              <Text style={styles.subTitle}>
+                {formatRuntime(filmDetails?.runtime || 0)}
+              </Text>
+            </View>
+            <View style={styles.containerRow}>
+              <FontAwesome5
+                name="star"
+                color={colors.inactiveTextColor}
+                size={dimens.iconSize}
+              />
+              <Text style={styles.subTitle}>{filmDetails?.vote_average}</Text>
+            </View>
+          </View>
+
+          {trailers && (
+            <View style={styles.containerYoutubePlayer}>
+              <YoutubePlayer height={dimens.bannerHeight} playList={trailers} />
+            </View>
           )}
-          <Text style={styles.label}>Resumo</Text>
-          <Text style={styles.description}>{filmDetails?.overview}</Text>
-          <View style={styles.containerRow}>
-            <FontAwesome5
-              name="calendar-alt"
-              color={colors.inactiveTextColor}
-              size={dimens.iconSize}
-            />
-            <Text style={styles.subTitle}>
-              {formatDate(filmDetails?.release_date || "")}
-            </Text>
-          </View>
-          <View style={styles.containerRow}>
-            <FontAwesome5
-              name="clock"
-              color={colors.inactiveTextColor}
-              size={dimens.iconSize}
-            />
-            <Text style={styles.subTitle}>
-              {formatRuntime(filmDetails?.runtime || 0)}
-            </Text>
-          </View>
-          <View style={styles.containerRow}>
-            <FontAwesome5
-              name="star"
-              color={colors.inactiveTextColor}
-              size={dimens.iconSize}
-            />
-            <Text style={styles.subTitle}>{filmDetails?.vote_average}</Text>
-          </View>
         </ScrollView>
         <StyledButton
           title="Salvar"

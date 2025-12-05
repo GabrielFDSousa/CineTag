@@ -13,13 +13,13 @@ export const styles = StyleSheet.create({
     width: dimens.bannerWidth,
     height: dimens.bannerHeight,
   },
-  containerInfos: {
-    width: "100%",
-  },
-  contentContainerInfos: {
-    paddingHorizontal: "5%",
+  contentContainerScroll: {
     paddingTop: dimens.spaceSize,
     paddingBottom: dimens.spaceLarge,
+  },
+  containerInfos: {
+    marginTop: dimens.spaceSize,
+    paddingHorizontal: "5%",
     gap: dimens.spaceMin,
   },
   title: {
@@ -48,5 +48,9 @@ export const styles = StyleSheet.create({
     gap: dimens.spaceSize,
     alignItems: "center",
     marginTop: dimens.spaceMin,
+  },
+  containerYoutubePlayer: {
+    marginTop: dimens.spaceLarge,
+    paddingHorizontal: "5%",
   },
 });
