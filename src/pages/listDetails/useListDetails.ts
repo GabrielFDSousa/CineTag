@@ -9,9 +9,15 @@ import { SerieDetailsPageParams } from "../serieDetails/types";
 import { ListDetailsPageParams } from "./types";
 
 export default function useListDetails() {
-  const { getTitlesByListAndType } = useTitlesDatabase();
+  const { getTitlesByListAndType, deleteTitle } = useTitlesDatabase();
   const [titles, setTitles] = useState<ITitleDatabase[]>([]);
+  const [titleSelected, setTitleSelected] = useState<ITitleDatabase | null>(
+    null
+  );
   const [loading, setLoading] = useState<boolean>(false);
+
+  const [visibleModalDeleteTitle, setVisibleModalDeleteTitle] =
+    useState<boolean>(false);
 
   const handleGetData = async (params: ListDetailsPageParams) => {
     setLoading(true);
@@ -55,10 +61,42 @@ export default function useListDetails() {
     });
   };
 
+  const handleSelecTitle = (title: ITitleDatabase) => {
+    setTitleSelected(title);
+    setVisibleModalDeleteTitle(true);
+  };
+
+  const handleDeleteTitle = async () => {
+    if (!titleSelected)
+      return Alert.alert("Alerta", "Não foi possivel selecionar a lista");
+    try {
+      await deleteTitle(titleSelected.cdTitle);
+      removeTitleOfList(titleSelected);
+    } catch (error) {
+      console.log(error);
+      Alert.alert("Erro", "Falha ao deletar lista");
+    } finally {
+      setVisibleModalDeleteTitle(false);
+    }
+  };
+
+  const removeTitleOfList = (title: ITitleDatabase) => {
+    try {
+      setTitles(titles.filter((item) => item.cdTitle !== title.cdTitle));
+    } catch {
+      Alert.alert("Erro", "Falha ao atualizar lista");
+    }
+  };
+
   return {
     handleGetData,
     titles,
     loading,
     handleNavigateDetailsTitle,
+    handleSelecTitle,
+    handleDeleteTitle,
+    titleSelected,
+    visibleModalDeleteTitle,
+    setVisibleModalDeleteTitle,
   };
 }

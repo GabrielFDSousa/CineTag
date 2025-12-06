@@ -9,6 +9,8 @@ export default function StyledButton({
 }: IStyledButtonProps) {
   const handleSelectStyleButton = (type: IStyledButtonProps["type"]) => {
     if (type === "horizontalCard") return styles.horizontalCard;
+    if (type === "primary") return styles.primary;
+    if (type === "secondary") return styles.secondary;
     if (type === "card") return styles.card;
     return styles.button;
   };

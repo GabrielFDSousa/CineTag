@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { Modal, Text, View } from "react-native";
 
 import BackgroundGradient from "@/components/linearGradient";
+import { ModalConfirm } from "@/components/modalConfirm";
 import StyledButton from "@/components/styledButton";
 import StyledButtonIcon from "@/components/styledButtonIcon";
 import { StyledFlatList } from "@/components/StyledFlatList";
@@ -20,6 +21,11 @@ export function Lists() {
     handleSubmit,
     handleCreateList,
     navigateToDetails,
+    visibleModalDeleteList,
+    setVisibleModalDeleteList,
+    listSelected,
+    handleSelecList,
+    handleDeleteList,
   } = useLists();
 
   useEffect(() => {
@@ -45,6 +51,7 @@ export function Lists() {
                   nmList: item.name,
                 })
               }
+              onLongPress={() => handleSelecList(item)}
             />
           )}
         />
@@ -97,6 +104,13 @@ export function Lists() {
           </View>
         </View>
       </Modal>
+      <ModalConfirm
+        title={`Deletar lista ${listSelected?.name}?`}
+        transparent
+        visible={visibleModalDeleteList}
+        onRequestClose={() => setVisibleModalDeleteList(false)}
+        onConfirm={handleDeleteList}
+      />
     </BackgroundGradient>
   );
 }

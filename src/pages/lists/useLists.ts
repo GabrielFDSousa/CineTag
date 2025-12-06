@@ -9,7 +9,7 @@ import { ListDetailsPageParams } from "../listDetails/types";
 import { addListSchema, AddListSchema } from "./addListSchema";
 
 export default function useLists() {
-  const { getLists, createList } = useListsDatabase();
+  const { getLists, createList, deleteList } = useListsDatabase();
   const { control, handleSubmit, reset } = useForm<AddListSchema>({
     defaultValues: {
       name: "",
@@ -19,7 +19,10 @@ export default function useLists() {
   });
 
   const [lists, setLists] = useState<IListDatabase[]>([]);
+  const [listSelected, setListSelected] = useState<IListDatabase | null>(null);
   const [visibleModalAddList, setVisibleModalAddList] =
+    useState<boolean>(false);
+  const [visibleModalDeleteList, setVisibleModalDeleteList] =
     useState<boolean>(false);
 
   const handleGetData = async () => {
@@ -54,6 +57,25 @@ export default function useLists() {
     });
   };
 
+  const handleSelecList = (list: IListDatabase) => {
+    setListSelected(list);
+    setVisibleModalDeleteList(true);
+  };
+
+  const handleDeleteList = async () => {
+    if (!listSelected)
+      return Alert.alert("Alerta", "Não foi possivel selecionar a lista");
+    try {
+      await deleteList(listSelected.cdList);
+      await handleGetData();
+    } catch (error) {
+      console.log(error);
+      Alert.alert("Erro", "Falha ao deletar lista");
+    } finally {
+      setVisibleModalDeleteList(false);
+    }
+  };
+
   return {
     handleGetData,
     lists,
@@ -63,5 +85,10 @@ export default function useLists() {
     handleSubmit,
     handleCreateList,
     navigateToDetails,
+    visibleModalDeleteList,
+    setVisibleModalDeleteList,
+    listSelected,
+    handleSelecList,
+    handleDeleteList,
   };
 }

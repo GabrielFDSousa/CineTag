@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
 
 import BackgroundGradient from "@/components/linearGradient";
+import { ModalConfirm } from "@/components/modalConfirm";
 import Poster from "@/components/poster";
 import { StyledFlatList } from "@/components/StyledFlatList";
 import useConstants from "@/hooks/useConstants";
@@ -13,8 +14,17 @@ import useListDetails from "./useListDetails";
 export function ListDetails() {
   const params = useLocalSearchParams<ListDetailsPageParams>();
   const { colors, dimens } = useConstants();
-  const { handleGetData, titles, loading, handleNavigateDetailsTitle } =
-    useListDetails();
+  const {
+    handleGetData,
+    titles,
+    loading,
+    handleNavigateDetailsTitle,
+    handleDeleteTitle,
+    titleSelected,
+    handleSelecTitle,
+    setVisibleModalDeleteTitle,
+    visibleModalDeleteTitle,
+  } = useListDetails();
 
   useEffect(() => {
     handleGetData(params);
@@ -32,6 +42,7 @@ export function ListDetails() {
               urlPoster={item.poster_path}
               type="columnVertical"
               onPress={() => handleNavigateDetailsTitle(item)}
+              onLongPress={() => handleSelecTitle(item)}
             />
           )}
           keyExtractor={(_, index) => String(index)}
@@ -43,6 +54,13 @@ export function ListDetails() {
               />
             ) : null
           }
+        />
+        <ModalConfirm
+          title={`Remover ${titleSelected?.nmTitle}?`}
+          transparent
+          visible={visibleModalDeleteTitle}
+          onRequestClose={() => setVisibleModalDeleteTitle(false)}
+          onConfirm={handleDeleteTitle}
         />
       </View>
     </BackgroundGradient>

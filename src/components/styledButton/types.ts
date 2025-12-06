@@ -1,6 +1,6 @@
 import { TouchableOpacityProps } from "react-native";
 
 export interface IStyledButtonProps extends TouchableOpacityProps {
-  type?: "primary" | "card" | "horizontalCard";
+  type?: "default" | "primary" | "secondary" | "card" | "horizontalCard";
   title: string;
 }
