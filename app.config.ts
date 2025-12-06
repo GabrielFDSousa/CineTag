@@ -3,8 +3,8 @@ import { ConfigContext, ExpoConfig } from "expo/config";
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: "avaliurApp",
-  slug: "avaliurApp",
+  name: "CineTag",
+  slug: "cinetag",
   version: "1.0.0",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
@@ -33,12 +33,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     [
       "expo-splash-screen",
       {
-        image: "./assets/images/splash-icon.png",
+        image: "./assets/images/splash-icon-light.png",
         imageWidth: 200,
         resizeMode: "contain",
-        backgroundColor: "#ffffff",
+        backgroundColor: "#FAFAFA",
         dark: {
-          backgroundColor: "#000000",
+          image: "./assets/splash-icon-dark.png",
+          backgroundColor: "#0A0913",
         },
       },
     ],
