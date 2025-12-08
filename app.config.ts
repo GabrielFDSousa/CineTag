@@ -16,10 +16,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     adaptiveIcon: {
-      backgroundColor: "#E6F4FE",
-      foregroundImage: "./assets/images/android-icon-foreground.png",
-      backgroundImage: "./assets/images/android-icon-background.png",
-      monochromeImage: "./assets/images/android-icon-monochrome.png",
+      backgroundColor: "#0A0913",
+      backgroundImage: "./assets/images/adaptive-icon.png",
     },
     edgeToEdgeEnabled: true,
     predictiveBackGestureEnabled: false,
@@ -38,7 +36,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         resizeMode: "contain",
         backgroundColor: "#FAFAFA",
         dark: {
-          image: "./assets/splash-icon-dark.png",
+          image: "./assets/images/splash-icon-dark.png",
           backgroundColor: "#0A0913",
         },
       },
