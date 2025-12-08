@@ -1,50 +1,53 @@
-# Welcome to your Expo app 👋
+# CineTag
+O Cinetag é um aplicativo mobile desenvolvido para que usuários possam pesquisar filmes e séries, visualizar informações detalhadas e salvar títulos em uma lista personalizada. Ele utiliza a API do TMDB para fornecer dados atualizados.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+⚠️ O aplicativo não permite assistir ao filme ou série completos, apenas exibe trailers e informações públicas disponibilizadas pela API.
 
-## Get started
+## 🚀 Tecnologias Utilizadas
+* React Native
+* Expo
+* TypeScript
+* Axios
+* Expo Router
+* React Hook Form
+* Zod
+* expo-sqlite
+* TMDB API
 
-1. Install dependencies
+## Pré Requisitos
+* NodeJs
+* Yarn (Mas também pode ser usado o npm)
+* Chave de API da TMDB - [`Clique aqui`](https://www.themoviedb.org/settings/api)
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+## Instalação e Execução
+1. Clone
 ```bash
-npm run reset-project
+git clone https://github.com/GabrielFDSousa/CineTag.git
+cd CineTag
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Crie o arquivo .env na raiz do projeto com a API_KEY do [`TMDB`](https://www.themoviedb.org/settings/api)
+```ts
+API_KEY=chave_de_api
+```
+   
+3. Instale as dependências
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+yarn:
+```bash
+yarn install
+```
+ou npm:
+```bash
+npm install
+```
+4. Execute o projeto
+   
+yarn:
+```bash
+yarn start
+```
+ou npm:
+```bash
+npm run start
+```
