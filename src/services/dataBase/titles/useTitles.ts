@@ -60,12 +60,16 @@ export default function useTitlesDatabase() {
     type,
   }: IGetTitlesByListAndTypeParams) {
     try {
-      const titles = await database.getAllAsync<ITitleDatabase>(`
+      const titles = await database.getAllAsync<ITitleDatabase>(
+        `
         SELECT *
         FROM TITLES
-        WHERE cdList = ${cdList} AND
-        (${type} IS NULL OR type = ${type})
-      `);
+        WHERE cdList = ?
+        AND (? IS NULL OR type = ?)
+        ORDER BY nmTitle;
+      `,
+        [cdList, type, type]
+      );
 
       return titles;
     } catch (error) {

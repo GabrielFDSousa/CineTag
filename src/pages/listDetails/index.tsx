@@ -1,11 +1,13 @@
 import React, { useEffect } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
 
 import BackgroundGradient from "@/components/linearGradient";
 import { ModalConfirm } from "@/components/modalConfirm";
 import Poster from "@/components/poster";
+import StyledButtonIcon from "@/components/styledButtonIcon";
 import { StyledFlatList } from "@/components/StyledFlatList";
 import useConstants from "@/hooks/useConstants";
+import { TypeTitle } from "@/services/dataBase/types";
 import { useLocalSearchParams } from "expo-router";
 import { styles } from "./styles";
 import { ListDetailsPageParams } from "./types";
@@ -24,15 +26,44 @@ export function ListDetails() {
     handleSelecTitle,
     setVisibleModalDeleteTitle,
     visibleModalDeleteTitle,
+    typeTitleSelected,
+    handleSelectTypeTitle,
   } = useListDetails();
 
   useEffect(() => {
     handleGetData(params);
-  }, []);
+  }, [typeTitleSelected]);
 
   return (
     <BackgroundGradient>
       <View style={styles.container}>
+        <Text style={styles.title}>{params.nmList}</Text>
+        <View style={styles.searchContainer}>
+          <TouchableOpacity
+            style={
+              typeTitleSelected === TypeTitle.film
+                ? styles.buttonTypeTitleSelected
+                : styles.buttonTypeTitle
+            }
+            onPress={() => handleSelectTypeTitle(TypeTitle.film)}
+          >
+            <Text style={styles.textButton}>Filmes</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={
+              typeTitleSelected === TypeTitle.serie
+                ? styles.buttonTypeTitleSelected
+                : styles.buttonTypeTitle
+            }
+            onPress={() => handleSelectTypeTitle(TypeTitle.serie)}
+          >
+            <Text style={styles.textButton}>Series</Text>
+          </TouchableOpacity>
+          <StyledButtonIcon
+            iconName="x"
+            onPress={() => handleSelectTypeTitle(null)}
+          />
+        </View>
         <StyledFlatList
           type="twoColumnsVertical"
           data={titles}

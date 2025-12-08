@@ -15,6 +15,9 @@ export default function useListDetails() {
     null
   );
   const [loading, setLoading] = useState<boolean>(false);
+  const [typeTitleSelected, setTypeTitleSelected] = useState<TypeTitle | null>(
+    null
+  );
 
   const [visibleModalDeleteTitle, setVisibleModalDeleteTitle] =
     useState<boolean>(false);
@@ -24,7 +27,7 @@ export default function useListDetails() {
     try {
       const titles = await getTitlesByListAndType({
         cdList: Number(params.cdList),
-        type: null,
+        type: typeTitleSelected,
       });
       setTitles(titles);
     } catch (error) {
@@ -88,6 +91,11 @@ export default function useListDetails() {
     }
   };
 
+  const handleSelectTypeTitle = (type: TypeTitle | null) => {
+    if (!type) return setTypeTitleSelected(null);
+    setTypeTitleSelected(type !== typeTitleSelected ? type : null);
+  };
+
   return {
     handleGetData,
     titles,
@@ -98,5 +106,7 @@ export default function useListDetails() {
     titleSelected,
     visibleModalDeleteTitle,
     setVisibleModalDeleteTitle,
+    typeTitleSelected,
+    handleSelectTypeTitle,
   };
 }
