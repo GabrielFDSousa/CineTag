@@ -11,6 +11,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { SQLiteProvider } from "expo-sqlite";
 import { useEffect } from "react";
+import { Image, StatusBar } from "react-native";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -43,12 +44,26 @@ export default function RootLayout() {
           },
           headerTitleAlign: "center",
           headerBackButtonDisplayMode: "minimal",
+          headerTitle: () => (
+            <Image
+              source={require("@/assets/images/logo-dark.png")}
+              style={{
+                resizeMode: "contain",
+                height: 46,
+                width: 200,
+              }}
+            />
+          ),
         }}
       >
+        <StatusBar
+          barStyle={"default"}
+          backgroundColor={colors.backgroundSecundary}
+        />
         <Stack.Screen
           name="(tabs)"
           options={{
-            title: "AVALIUR",
+            title: "CineTag",
           }}
         />
         <Stack.Screen
