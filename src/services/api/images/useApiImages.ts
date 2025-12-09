@@ -2,8 +2,8 @@ import { IExpoConfig } from "@/types/expoConfig";
 import Constantes from "expo-constants";
 
 export default function useApiImage() {
-  const { apiUrlImages, apiKey } = Constantes.expoConfig
-    ?.extra as IExpoConfig["extra"];
+  const apiUrlImages = "https://image.tmdb.org/t/p";
+  const { apiKey } = Constantes.expoConfig?.extra as IExpoConfig["extra"];
 
   function assembleUrlImageW200(imagePath: string) {
     return `${apiUrlImages}/w200${imagePath}?api_key=${apiKey}`;

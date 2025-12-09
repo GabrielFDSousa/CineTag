@@ -1,6 +1,4 @@
 interface IExtra {
-  apiUrl: string;
-  apiUrlImages: string;
   apiKey: string;
 }
 

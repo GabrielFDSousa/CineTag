@@ -8,7 +8,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   version: "1.0.0",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
-  scheme: "avaliurapp",
+  scheme: "cinetag",
   userInterfaceStyle: "automatic",
   newArchEnabled: true,
   ios: {
@@ -64,8 +64,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     reactCompiler: true,
   },
   extra: {
-    apiUrl: process.env.API_URL,
-    apiUrlImages: process.env.API_URL_IMAGES,
     apiKey: process.env.API_KEY,
   },
 });
