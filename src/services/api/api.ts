@@ -1,8 +1,7 @@
-import { IExpoConfig } from "@/types/expoConfig";
 import axios from "axios";
-import Constantes from "expo-constants";
 
-const { apiUrl, apiKey } = Constantes.expoConfig?.extra as IExpoConfig["extra"];
+const apiUrl = "https://api.themoviedb.org/3";
+const apiKey = "68d2922e3973221ff52e5f8daed592f6";
 
 export const api = axios.create({
   baseURL: apiUrl,

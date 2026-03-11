@@ -1,4 +1,3 @@
-import "dotenv/config";
 import { ConfigContext, ExpoConfig } from "expo/config";
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
@@ -8,13 +7,15 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   version: "1.0.0",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
-  scheme: "avaliurapp",
+  scheme: "cinetag",
   userInterfaceStyle: "automatic",
   newArchEnabled: true,
   ios: {
+    bundleIdentifier: "com.gfernandes.cinetag",
     supportsTablet: true,
   },
   android: {
+    package: "com.gfernandes.cinetag",
     adaptiveIcon: {
       backgroundColor: "#0A0913",
       backgroundImage: "./assets/images/adaptive-icon.png",
@@ -64,8 +65,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     reactCompiler: true,
   },
   extra: {
-    apiUrl: process.env.API_URL,
-    apiUrlImages: process.env.API_URL_IMAGES,
-    apiKey: process.env.API_KEY,
+    eas: {
+      projectId: "0031c546-bf3b-4ca9-9a45-12170bf1d046",
+    },
   },
 });
